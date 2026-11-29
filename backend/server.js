@@ -10,6 +10,8 @@ app.use(express.json());
 app.use("/api/auth", require("./routes/auth"));
 app.use("/api/orders", require("./routes/orders"));
 app.use("/api/profile", require("./routes/profile"));
+app.use("/api/drivers", require("./routes/drivers"));
+app.use("/api/chat", require("./routes/chat"));
 
 app.get("/", async (req, res) => {
   try {

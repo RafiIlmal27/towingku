@@ -141,6 +141,37 @@ class ApiService {
     return _baca(response);
   }
 
+  // PROFIL DRIVER
+  static Future<Map<String, dynamic>> ambilDriver(int orderId) async {
+    final response = await http.get(
+      Uri.parse('$baseUrl/drivers/order/$orderId'),
+      headers: {'Authorization': 'Bearer $token'},
+    );
+    return _baca(response);
+  }
+
+  // AMBIL PESAN CHAT
+  static Future<Map<String, dynamic>> ambilChat(int orderId) async {
+    final response = await http.get(
+      Uri.parse('$baseUrl/chat/$orderId'),
+      headers: {'Authorization': 'Bearer $token'},
+    );
+    return _baca(response);
+  }
+
+  // KIRIM PESAN CHAT
+  static Future<Map<String, dynamic>> kirimChat(int orderId, String isi) async {
+    final response = await http.post(
+      Uri.parse('$baseUrl/chat/$orderId'),
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': 'Bearer $token',
+      },
+      body: jsonEncode({'isi': isi}),
+    );
+    return _baca(response);
+  }
+
   static Map<String, dynamic> _baca(http.Response response) {
     final data = jsonDecode(response.body) as Map<String, dynamic>;
     data['berhasil'] = response.statusCode >= 200 && response.statusCode < 300;
