@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../services/api_service.dart';
 import 'register_screen.dart';
 import 'home_screen.dart';
+import 'admin_screen.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -34,10 +35,14 @@ class _LoginScreenState extends State<LoginScreen> {
       if (!mounted) return;
 
       if (hasil['berhasil'] == true) {
-        final nama = hasil['user']['nama'];
+        final nama = '${hasil['user']['nama']}';
+        final role = '${hasil['user']['role'] ?? 'user'}';
+        final Widget tujuan = role == 'admin'
+            ? AdminScreen(nama: nama)
+            : HomeScreen(nama: nama);
         Navigator.pushReplacement(
           context,
-          MaterialPageRoute(builder: (_) => HomeScreen(nama: nama)),
+          MaterialPageRoute(builder: (_) => tujuan),
         );
         return;
       } else {
@@ -81,7 +86,6 @@ class _LoginScreenState extends State<LoginScreen> {
       ),
       child: Stack(
         children: [
-          // matahari
           Positioned(
             right: 30,
             top: 24,
@@ -94,7 +98,6 @@ class _LoginScreenState extends State<LoginScreen> {
               ),
             ),
           ),
-          // awan
           Positioned(
             left: 24,
             top: 30,
@@ -104,14 +107,12 @@ class _LoginScreenState extends State<LoginScreen> {
               color: Colors.white.withOpacity(0.5),
             ),
           ),
-          // jalan
           Positioned(
             left: 0,
             right: 0,
             bottom: 0,
             child: Container(height: 70, color: const Color(0xFF455A64)),
           ),
-          // garis putus-putus jalan
           Positioned(
             left: 0,
             right: 0,
@@ -128,7 +129,6 @@ class _LoginScreenState extends State<LoginScreen> {
               ),
             ),
           ),
-          // mobil mogok
           const Positioned(
             left: 36,
             bottom: 56,
@@ -138,7 +138,6 @@ class _LoginScreenState extends State<LoginScreen> {
               color: Color(0xFFD32F2F),
             ),
           ),
-          // tanda peringatan di atas mobil
           const Positioned(
             left: 52,
             bottom: 124,
@@ -148,13 +147,11 @@ class _LoginScreenState extends State<LoginScreen> {
               color: Colors.yellow,
             ),
           ),
-          // truk towing datang menolong
           const Positioned(
             right: 30,
             bottom: 56,
             child: Icon(Icons.local_shipping, size: 80, color: Colors.white),
           ),
-          // judul
           const Positioned(
             left: 0,
             right: 0,

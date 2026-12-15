@@ -319,12 +319,12 @@ class _TrackingScreenState extends State<TrackingScreen> {
                     onPressed: status == 'dibatalkan'
                         ? null
                         : () => Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                builder: (_) =>
-                                    ChatScreen(orderId: widget.orderId),
-                              ),
+                            context,
+                            MaterialPageRoute(
+                              builder: (_) =>
+                                  ChatScreen(orderId: widget.orderId),
                             ),
+                          ),
                     icon: const Icon(Icons.chat),
                     label: const Text('Chat driver'),
                   ),
